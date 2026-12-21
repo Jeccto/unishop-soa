@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:di="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:wp="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" targetNamespace="http://unishop.tn/bpmn">
+  <process id="commande-unishop" name="Commande UniShop" isExecutable="true" camunda:historyTimeToLive="30">
+    <startEvent id="debut" name="Commande demandée"/>
+    <serviceTask id="verif" name="Vérifier le stock" camunda:delegateExpression="${verifierProduit}"/>
+    <exclusiveGateway id="gw" name="Disponible ?" default="f5"/>
+    <serviceTask id="creer" name="Créer la commande" camunda:delegateExpression="${creerCommande}"/>
+    <endEvent id="ok" name="Commande confirmée"/>
+    <endEvent id="ko" name="Commande rejetée"/>
+    <sequenceFlow id="f1" name="" sourceRef="debut" targetRef="verif"></sequenceFlow>
+    <sequenceFlow id="f2" name="" sourceRef="verif" targetRef="gw"></sequenceFlow>
+    <sequenceFlow id="f3" name="oui" sourceRef="gw" targetRef="creer"><conditionExpression xsi:type="tFormalExpression">${disponible}</conditionExpression></sequenceFlow>
+    <sequenceFlow id="f4" name="" sourceRef="creer" targetRef="ok"></sequenceFlow>
+    <sequenceFlow id="f5" name="non" sourceRef="gw" targetRef="ko"></sequenceFlow>
+  </process>
+  <di:BPMNDiagram id="d"><di:BPMNPlane id="p" bpmnElement="commande-unishop">
+    <di:BPMNShape id="debut_s" bpmnElement="debut"><dc:Bounds x="150" y="182" width="36" height="36"/></di:BPMNShape>
+    <di:BPMNShape id="verif_s" bpmnElement="verif"><dc:Bounds x="240" y="160" width="100" height="80"/></di:BPMNShape>
+    <di:BPMNShape id="gw_s" bpmnElement="gw"><dc:Bounds x="400" y="175" width="50" height="50"/></di:BPMNShape>
+    <di:BPMNShape id="creer_s" bpmnElement="creer"><dc:Bounds x="510" y="160" width="100" height="80"/></di:BPMNShape>
+    <di:BPMNShape id="ok_s" bpmnElement="ok"><dc:Bounds x="670" y="182" width="36" height="36"/></di:BPMNShape>
+    <di:BPMNShape id="ko_s" bpmnElement="ko"><dc:Bounds x="407" y="300" width="36" height="36"/></di:BPMNShape>
+    <di:BPMNEdge id="f1_e" bpmnElement="f1"><wp:waypoint x="186" y="200"/><wp:waypoint x="240" y="200"/></di:BPMNEdge>
+    <di:BPMNEdge id="f2_e" bpmnElement="f2"><wp:waypoint x="340" y="200"/><wp:waypoint x="400" y="200"/></di:BPMNEdge>
+    <di:BPMNEdge id="f3_e" bpmnElement="f3"><wp:waypoint x="450" y="200"/><wp:waypoint x="510" y="200"/></di:BPMNEdge>
+    <di:BPMNEdge id="f4_e" bpmnElement="f4"><wp:waypoint x="610" y="200"/><wp:waypoint x="670" y="200"/></di:BPMNEdge>
+    <di:BPMNEdge id="f5_e" bpmnElement="f5"><wp:waypoint x="425" y="225"/><wp:waypoint x="425" y="300"/></di:BPMNEdge>
+  </di:BPMNPlane></di:BPMNDiagram>
+</definitions>
